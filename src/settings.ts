@@ -1,5 +1,5 @@
-import { PluginSettingTab, normalizePath, type SettingDefinitionItem } from 'obsidian';
-import { sponsorsSettingItems } from './license/github-obsidian';
+import { PluginSettingTab, normalizePath, type SettingDefinitionItem, type Setting } from 'obsidian';
+import { sponsorsSettingItems, proNoticeKind, renderProValueCard } from './license/github-obsidian';
 import { PRO_UI, isPro } from './pro';
 import { DEFAULT_MONTHLY, DEFAULT_WEEKLY, safeFolder, safeTarget } from './options';
 import { normalizeUndo, type UndoBatch } from './undo';
@@ -111,6 +111,7 @@ export class TaskDateLinksSettingTab extends PluginSettingTab {
 		const off = (): boolean => !isPro();
 		const example = this.plugin.exampleLink();
 		return [
+			{ name: 'Pro catalog value', visible: () => !this.plugin.pro || proNoticeKind(this.plugin.pro) === 'pitch', render: (setting: Setting) => { setting.settingEl.empty(); renderProValueCard(setting.settingEl, { pluginId: 'task-date-links', surface: 'settings', detail: PRO_UI.proSummary }); } },
 			...(this.plugin.pro ? sponsorsSettingItems(this.plugin.pro, PRO_UI) : []),
 			{
 				name: 'Link a task when it is completed',
