@@ -136,21 +136,16 @@ After a minor or major update, this plugin opens one What's new tab in the backg
 
 No. The plugin reads done dates from notes, including dates typed by hand.
 
-### Will it break my tasks?
+## NoteMods Pro
 
-The tests run with the real Tasks plugin. They check emoji fields, Dataview fields, recurrence rules, block ids and Windows line endings, and Tasks reads each line after the link is in it.
+One sponsorship unlocks Pro in this plugin and across the full NoteMods collection. Lock in the $15 lifetime tier on [GitHub Sponsors](https://github.com/sponsors/theluckystrike) before December 31, when the lifetime price moves from $15 to $29.
 
-### Do my Tasks queries still work?
+| Plan | Price | Included |
+| --- | --- | --- |
+| Free | $0 | Core features with no account required |
+| NoteMods Pro | $5 monthly or $15 lifetime through Dec 31 ($29 after) | All Pro features in this plugin and every NoteMods plugin |
 
-Queries on dates, status and priority work as before, because the fields do not change. The description of the task now holds the link text. A query such as `description includes 2026` sees it.
-
-### What happens if I uninstall the plugin?
-
-The links stay in your notes as normal links.
-
-### Does it work on a phone or tablet?
-
-It is not desktop only and uses no Node.js API. The tests run on desktop only.
+Explore the [NoteMods starter vault](https://notemods.com/starter-vault/) or use the [quick install guide](https://notemods.com/install-now/) to get set up in minutes.
 
 ## Payment, account and network
 
