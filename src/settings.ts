@@ -112,7 +112,23 @@ export class TaskDateLinksSettingTab extends PluginSettingTab {
 		const off = (): boolean => !isPro();
 		const example = this.plugin.exampleLink();
 		return [
-			{ name: 'Pro catalog value', visible: () => !this.plugin.pro || proNoticeKind(this.plugin.pro) === 'pitch', render: (setting: Setting) => { setting.settingEl.empty(); renderProValueCard(setting.settingEl, { pluginId: 'task-date-links', surface: 'settings', detail: PRO_UI.proSummary }); } },
+			{
+				name: 'Pro catalog value',
+				visible: () => !this.plugin.pro || proNoticeKind(this.plugin.pro) === 'pitch',
+				render: (setting: Setting) => {
+					setting.settingEl.empty();
+					renderProValueCard(setting.settingEl, {
+						pluginId: 'task-date-links',
+						surface: 'settings',
+						detail: PRO_UI.proSummary,
+						proFeatures: [
+							'Back-fill completed task date links across your entire vault with preview and undo',
+							'Link start, scheduled, due, and created dates alongside completion dates',
+							'Add weekly and monthly note links with include and ignore folder rules',
+						],
+					});
+				},
+			},
 			...(this.plugin.pro ? sponsorsSettingItems(this.plugin.pro, PRO_UI) : []),
 			{
 				name: 'Link a task when it is completed',
