@@ -66,7 +66,8 @@ function text(v: unknown, d: string): string {
 
 /** Fills gaps and drops bad values from saved data, so old or hand-edited data.json never breaks the plugin. */
 export function normalizeSettings(saved: Partial<TaskDateLinksSettings> | null | undefined): TaskDateLinksSettings {
-	const s: Partial<Record<keyof TaskDateLinksSettings, unknown>> = saved ?? {};
+	const s: Partial<Record<keyof TaskDateLinksSettings, unknown>> =
+		typeof saved === 'object' && saved !== null && !Array.isArray(saved) ? saved : {};
 	const d = DEFAULT_SETTINGS;
 	return {
 		auto: bool(s.auto, d.auto),

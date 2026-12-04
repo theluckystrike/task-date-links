@@ -107,11 +107,13 @@ const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /** True when the text holds a wikilink to the target, with or without an alias, heading or block part. Not case sensitive. */
 export function hasLink(text: string, target: string): boolean {
+	if (!target) return false;
 	return new RegExp(String.raw`\[\[${escapeRe(target)}(?:[|#^][^\]]*)?\]\]`, 'iu').test(text);
 }
 
 /** The text without the links to the target, and without the one space before each. */
 export function removeLink(text: string, target: string): string {
+	if (!target) return text;
 	return text.replace(new RegExp(String.raw` ?\[\[${escapeRe(target)}(?:[|#^][^\]]*)?\]\]`, 'giu'), '');
 }
 
@@ -159,7 +161,7 @@ export function taskableLines(lines: readonly string[]): boolean[] {
 	const ok: boolean[] = [];
 	let fence = '';
 	let depth = 0;
-	let front = lines[0]?.trimEnd() === '---';
+	let front = lines[0]?.replace(/^\uFEFF/, '').trimEnd() === '---';
 	for (let i = 0; i < lines.length; i++) {
 		const line = (lines[i] ?? '').trimEnd();
 		if (front) {

@@ -77,23 +77,25 @@ export function buildLinksFor(fmt: FormatFn, cfg: LinkConfig): (iso: string) => 
 	};
 }
 
-/** The date n days after an ISO date (n may be negative). */
+/** The date n days after an ISO date (n may be negative). Returns '' when the ISO date is invalid. */
 export function addDays(iso: string, n: number): string {
 	const d = new Date(`${iso}T00:00:00Z`);
-	d.setUTCDate(d.getUTCDate() + n);
+	if (Number.isNaN(d.getTime())) return '';
+	if (Number.isFinite(n)) d.setUTCDate(d.getUTCDate() + Math.trunc(n));
 	return d.toISOString().slice(0, 10);
 }
 
 /** The done dates that count as "just finished": from `days` days before today up to today. */
 export function recentWindow(today: string, days: number): { from: string; to: string } {
-	return { from: addDays(today, -Math.max(0, Math.floor(days))), to: today };
+	const safeDays = Number.isFinite(days) ? Math.max(0, Math.floor(days)) : 0;
+	return { from: addDays(today, -safeDays), to: today };
 }
 
-/** One folder per line. Trims, drops empty lines and the slash at the end. */
+/** One folder per line. Normalizes slashes, trims, and drops empty lines. */
 export function splitFolders(text: string): string[] {
 	return text
-		.split('\n')
-		.map((l) => l.trim().replace(/\/+$/, ''))
+		.split(/\r?\n/)
+		.map((l) => l.trim().replace(/\\/g, '/').replace(/\/{2,}/g, '/').replace(/^\/+|\/+$/g, ''))
 		.filter((l) => l !== '');
 }
 
@@ -101,6 +103,7 @@ const inFolder = (path: string, folder: string): boolean => path === folder || p
 
 /** Folder rules: a note is used when it is in one of `only` (or `only` is empty) and in none of `ignore`. */
 export function folderAllowed(path: string, only: readonly string[], ignore: readonly string[]): boolean {
-	if (ignore.some((f) => inFolder(path, f))) return false;
-	return only.length === 0 || only.some((f) => inFolder(path, f));
+	const normalized = path.replace(/\\/g, '/').replace(/^\/+/, '');
+	if (ignore.some((f) => inFolder(normalized, f))) return false;
+	return only.length === 0 || only.some((f) => inFolder(normalized, f));
 }

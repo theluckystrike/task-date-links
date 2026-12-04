@@ -67,7 +67,7 @@ function cleanEdits(raw: unknown): UndoEdit[] {
 
 /** Read valid recovery entries without truncation, including larger batches saved by older versions. */
 export function normalizeUndo(saved: unknown): UndoBatch | null {
-	if (!isRecord(saved) || typeof saved.at !== 'number' || !Array.isArray(saved.files)) return null;
+	if (!isRecord(saved) || typeof saved.at !== 'number' || !Number.isFinite(saved.at) || !Array.isArray(saved.files)) return null;
 	const files: UndoFile[] = [];
 	for (const f of (saved.files as unknown[])) {
 		if (!isRecord(f) || typeof f.path !== 'string') continue;
